@@ -1,0 +1,24 @@
+import express from 'express';
+import verifyJWT from '../middleware/verifyJWT.js';
+import requireAdmin from '../middleware/requireAdmin.js';
+import protectedRouteLimiter from '../middleware/rateLimiter.js';
+import { getSummary, getTransactions, getUsage, getUsageByAgent, getAnalyticsOverview, getInvoices, getPackages, updatePackage, verifyChain, getQuote, createOrder, verifyOrder, razorpayWebhook, getGstProfile, updateGstProfile } from '../controllers/billingController.js';
+
+const router = express.Router();
+router.post('/webhooks/razorpay', razorpayWebhook);
+router.use(verifyJWT);
+router.get('/summary', getSummary);
+router.get('/packages', getPackages);
+router.patch('/packages', ...requireAdmin, updatePackage);
+router.get('/verify-chain', ...requireAdmin, verifyChain);
+router.get('/transactions', getTransactions);
+router.get('/usage', getUsage);
+router.get('/usage/by-agent', getUsageByAgent);
+router.get('/analytics/overview', getAnalyticsOverview);
+router.get('/invoices', getInvoices);
+router.post('/orders', protectedRouteLimiter, createOrder);
+router.post('/quote', protectedRouteLimiter, getQuote);
+router.post('/orders/:id/verify', protectedRouteLimiter, (req, res, next) => { req.body = { ...req.body, orderId: req.params.id }; return verifyOrder(req, res, next); });
+router.get('/gst-profile', getGstProfile);
+router.patch('/gst-profile', updateGstProfile);
+export default router;

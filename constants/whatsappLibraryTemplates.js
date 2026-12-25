@@ -1,0 +1,7 @@
+export default [
+  { id: 'lib_welcome', name: 'welcome_message', category: 'MARKETING', language: 'en_US', preview: 'Hello {{1}}, welcome to {{2}}! We are excited to have you on board.', components: [{ type: 'BODY', text: 'Hello {{1}}, welcome to {{2}}! We are excited to have you on board.' }, { type: 'FOOTER', text: 'Sent via Vivcall CRM' }] },
+  { id: 'lib_appointment', name: 'appointment_reminder', category: 'UTILITY', language: 'en_US', preview: 'Hi {{1}}, this is a reminder for your appointment at {{2}}.', components: [{ type: 'BODY', text: 'Hi {{1}}, this is a reminder for your appointment at {{2}}.' }] },
+  { id: 'lib_payment', name: 'payment_success', category: 'UTILITY', language: 'en_US', preview: "Hello {{1}}, we've received your payment of {{2}}.", components: [{ type: 'BODY', text: "Hello {{1}}, we've received your payment of {{2}}. Thank you for choosing us!" }] },
+  { id: 'lib_order_shipped', name: 'order_shipped', category: 'UTILITY', language: 'en_US', preview: 'Great news {{1}}! Your order {{2}} has been shipped.', components: [{ type: 'BODY', text: 'Great news {{1}}, your order {{2}} has been shipped. You can track it here: {{3}}' }] },
+  { id: 'lib_feedback', name: 'feedback_request', category: 'MARKETING', language: 'en_US', preview: 'Hi {{1}}, how was your recent experience with {{2}}?', components: [{ type: 'BODY', text: "Hi {{1}}, how was your recent experience with {{2}}? We'd love to hear your feedback." }] },
+];

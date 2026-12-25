@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules/
+uploads/*
+public/uploads/
+recordings/
+*.log
+.git/
+.gitignore
+_mcheck*.cjs
+.mirror-inbound.mjs

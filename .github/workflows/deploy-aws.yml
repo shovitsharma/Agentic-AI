@@ -1,0 +1,42 @@
+name: Deploy Node service to AWS
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.js'
+      - '**/*.cjs'
+      - '**/*.mjs'
+      - '**/*.json'
+      - package.json
+      - package-lock.json
+      - Dockerfile
+      - .dockerignore
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tezcall-agent-node-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, tezcall-prod]
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the Node service without environment files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/.env*
+          persist-credentials: false
+
+      - name: Deploy the checked-out commit on EC2
+        run: sudo -n /usr/local/sbin/tezcall-deploy-node
